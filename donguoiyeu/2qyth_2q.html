@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xin lỗi bé yêu 💖</title>
+  <style>
+    :root {
+      --pink: #ff6f91;
+      --soft: #fff0f5;
+      --dark: #3a3a3a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #ffe3ec, #ffd1dc 40%, #ffc2d1);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--dark);
+    }
+    .card {
+      background: white;
+      width: min(92vw, 520px);
+      border-radius: 24px;
+      padding: 28px 26px 26px;
+      box-shadow: 0 20px 40px rgba(0,0,0,.15);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40% -20% auto auto;
+      width: 260px; height: 260px;
+      background: radial-gradient(circle, #ffd6e7, transparent 60%);
+      transform: rotate(25deg);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      color: var(--pink);
+      text-align: center;
+    }
+    .subtitle {
+      text-align: center;
+      opacity: .8;
+      margin-bottom: 16px;
+    }
+    .message {
+      line-height: 1.7;
+      font-size: 16px;
+      background: var(--soft);
+      padding: 14px 16px;
+      border-radius: 14px;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform .08s ease, box-shadow .08s ease, background .2s ease;
+    }
+    .btn-love {
+      background: linear-gradient(135deg, #ff7aa2, #ff4d6d);
+      color: white;
+      box-shadow: 0 8px 18px rgba(255,77,109,.35);
+    }
+    .btn-love:hover { transform: translateY(-1px); box-shadow: 0 12px 22px rgba(255,77,109,.45); }
+    .btn-soft {
+      background: #ffe6ee;
+      color: #a00037;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 13px;
+      opacity: .7;
+    }
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 16px;
+      animation: float 6s linear forwards;
+      opacity: .9;
+    }
+    @keyframes float {
+      from { transform: translateY(0) scale(1); opacity: .9; }
+      to { transform: translateY(-110vh) scale(1.4); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Xin lỗi bé yêu 💗</h1>
+    <div class="subtitle">Anh biết mình đã làm bé buồn…</div>
+    <div class="message" id="msg">
+      Bé à, cho anh xin lỗi vì đã làm bé không vui. Anh thật sự trân trọng bé và mối quan hệ này. 
+    </div>
+    <div class="actions">
+      <button class="btn-love" onclick="sendLove()">Tha lỗi nha 💖</button>
+      <button class="btn-soft" onclick="changeMsg()">Đọc lời hứa 💌</button>
+    </div>
+    <div class="footer">— Gửi bằng cả tấm lòng —</div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const messages = [
+      "Anh hứa sẽ lắng nghe bé nhiều hơn và không để bé buồn như vậy nữa. 💞",
+      "Bé là điều quan trọng nhất với anh. Cảm ơn bé vì đã ở đây. 🌸",
+      "Cho anh nắm tay bé làm hòa nha? 🤍",
+      "Mỗi ngày có bé đều là một món quà. 🎁"
+    ];
+    let idx = 0;
+
+    function changeMsg() {
+      idx = (idx + 1) % messages.length;
+      document.getElementById('msg').textContent = messages[idx];
+      popHearts(6);
+    }
+
+    function sendLove() {
+      popHearts(16);
+      alert('Cảm ơn bé đã tha lỗi. Yêu bé nhiều lắm ạ💕');
+    }
+
+    function popHearts(n) {
+      const wrap = document.getElementById('hearts');
+      for (let i = 0; i < n; i++) {
+        const h = document.createElement('div');
+        h.className = 'heart';
+        h.textContent = Math.random() > .5 ? '💖' : '💗';
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.animationDuration = (4 + Math.random() * 3) + 's';
+        h.style.fontSize = (14 + Math.random() * 14) + 'px';
+        wrap.appendChild(h);
+        setTimeout(() => h.remove(), 7000);
+      }
+    }
+  </script>
+</body>
+</html>
